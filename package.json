@@ -1,0 +1,1 @@
+{"dependencies":{"dotenv":"^16.4.5","express":"^4.19.2"},"description":"Qalbi Thread personal AI auto-reply agent: Messenger, Instagram, WhatsApp, TikTok","main":"src/server.js","name":"qalbi-agent-server","scripts":{"start":"node src/server.js","test":"node test.js"},"version":"1.0.0"}

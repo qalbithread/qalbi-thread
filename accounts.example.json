@@ -1,0 +1,61 @@
+[
+  {
+    "id": "qalbi-fb",
+    "name": "Qalbi Thread Facebook",
+    "pageAccessToken": "PAGE_TOKEN_EKHANE",
+    "pageId": "PAGE_ID_EKHANE",
+    "platform": "messenger",
+    "rules": {
+      "identity": "আমি Qalbi Thread-এর customer support থেকে বলছি",
+      "whatsapp": "01705472209",
+      "website": "qalbithread.netlify.app",
+      "deliveryDhaka": 120,
+      "deliveryOutside": 150
+    },
+    "websiteOrderApi": ""
+  },
+  {
+    "id": "qalbi-ig",
+    "name": "Qalbi Thread Instagram @qalbithread",
+    "pageAccessToken": "PAGE_TOKEN_EKHANE",
+    "pageId": "PAGE_ID_EKHANE",
+    "platform": "instagram",
+    "rules": {
+      "identity": "আমি Qalbi Thread-এর customer support থেকে বলছি",
+      "whatsapp": "01705472209",
+      "website": "qalbithread.netlify.app",
+      "deliveryDhaka": 120,
+      "deliveryOutside": 150
+    },
+    "websiteOrderApi": ""
+  },
+  {
+    "id": "qalbi-wa",
+    "name": "Qalbi Thread WhatsApp 01705472209",
+    "phoneNumberId": "PHONE_NUMBER_ID_EKHANE",
+    "platform": "whatsapp",
+    "whatsappToken": "WHATSAPP_TOKEN_EKHANE",
+    "rules": {
+      "identity": "আমি Qalbi Thread-এর customer support থেকে বলছি",
+      "whatsapp": "01705472209",
+      "website": "qalbithread.netlify.app",
+      "deliveryDhaka": 120,
+      "deliveryOutside": 150
+    },
+    "websiteOrderApi": ""
+  },
+  {
+    "id": "qalbi-tt",
+    "name": "Qalbi Thread TikTok @qalbi.thread",
+    "note": "TikTok Shop API approval lagbe DM/comment auto-reply er jonno",
+    "platform": "tiktok",
+    "rules": {
+      "identity": "আমি Qalbi Thread-এর customer support থেকে বলছি",
+      "whatsapp": "01705472209",
+      "website": "qalbithread.netlify.app",
+      "deliveryDhaka": 120,
+      "deliveryOutside": 150
+    },
+    "websiteOrderApi": ""
+  }
+]
