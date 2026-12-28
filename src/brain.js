@@ -44,10 +44,11 @@ function reply(text='',sender='test',account={}){
   return `জি অবশ্যই স্যার/ম্যাম, এক এক করে দিচ্ছি:\n\n${c.products.map(x=>details(x,c)).join('\n\n')}\n\nকোনটা দেখবেন বলুন, ওইটার ছবি পাঠাচ্ছি।`;
  if(/salam|assalamu|সালাম/.test(t))
   return `ওয়ালাইকুমুস সালাম স্যার/ম্যাম, কেমন আছেন? 😊\n${c.identity}. আপনাকে কীভাবে সাহায্য করতে পারি?`;
- if(/hi|hello|hey|vai|apu|ache|asen|হাই|হ্যালো/.test(t))
+ if(/hi|hello|hlw|hey|vai|apu|ache|asen|হাই|হ্যালো/.test(t))
   return `আসসালামু আলাইকুম স্যার/ম্যাম, কেমন আছেন? 😊\n${c.identity}. আপনাকে কীভাবে সাহায্য করতে পারি?`;
  if(/size|map|long|body|সাইজ/.test(t)) return `Size niye chinta korben na, free size e shobar hobe. Apnar height/weight bolle ami bujhiye boltesi konta valo hobe.`;
  if(/stock|ase|available|আছে/.test(t)) return `Ji, stock ase. Kon dress ta lagbe bolun, colour shoho details dicchi.`;
+ if(/khobor|obostha|kemon|কেমন|খবর|অবস্থা/.test(t)) return `আলহামদুলিল্লাহ ভালো আছি স্যার/ম্যাম 😊 আপনি কেমন আছেন? আজ কী দেখতে চান, বলুন।`;
  return `জি স্যার/ম্যাম, বলুন। আমি শুনছি, আপনাকে কীভাবে সাহায্য করতে পারি? 😊`;
 }
 function followUp(a={}){const c=cfg(a);return `Assalamu Alaikum, dress ta ki niben? Stock ase, COD parcel check kore taka. Nite chaile nam, thikana, mobile din.`}
