@@ -8,7 +8,8 @@ const { submitOrder } = require('./webOrder');
 const app = express(); app.use(express.json());
 const VERIFY = process.env.VERIFY_TOKEN || 'qalbi-verify-token';
 const accountsPath = path.join(__dirname,'..','accounts.json');
-const accounts = fs.existsSync(accountsPath) ? JSON.parse(fs.readFileSync(accountsPath)) : [];
+let accounts = fs.existsSync(accountsPath) ? JSON.parse(fs.readFileSync(accountsPath)) : [];
+if (!accounts.length && process.env.PAGE_ACCESS_TOKEN) accounts = [{ id:'qalbi-fb', name:'Qalbi Thread Facebook', platform:'messenger', pageId:process.env.PAGE_ID||'', pageAccessToken:process.env.PAGE_ACCESS_TOKEN, rules:{identity:'আমি Qalbi Thread-এর customer support থেকে বলছি',whatsapp:'01705472209',website:'qalbithread.netlify.app',deliveryDhaka:120,deliveryOutside:150} }];
 const byPage = id => accounts.find(a=>a.pageId===String(id)) || accounts[0] || {};
 const byPhone = id => accounts.find(a=>a.phoneNumberId===String(id)) || accounts.find(a=>a.platform==='whatsapp') || {};
 function saveOrder(o){ const f=path.join(__dirname,'..','data','orders.json');
@@ -64,5 +65,6 @@ app.post('/learn', async (req,res)=>{
     out.push(...await meta.learnFromPage(a, saveLearned));
   res.json({ learned: out.length });
 });
-app.get('/',(req,res)=>res.send('Qalbi Thread Agent chalu ase. Auto reply ON.'));
+app.get('/api/test',(req,res)=>{ const r=reply(req.query.q||'dam koto','dashboard-test',accounts[0]||{}); res.json({reply:typeof r==='string'?r:r.text}); });
+app.get('/',(req,res)=>res.send(`<!doctype html><meta name=viewport content="width=device-width,initial-scale=1"><title>Qalbi Thread Agent</title><style>body{font-family:sans-serif;background:#111;color:#fff;padding:20px;max-width:600px;margin:auto}input,button{width:100%;padding:14px;margin:8px 0;border-radius:10px;border:0;font-size:16px}button{background:#e91e63;color:#fff}#out{background:#222;padding:14px;border-radius:10px;white-space:pre-wrap}</style><h2>Qalbi Thread Agent</h2><p>Auto reply: <b>ON</b> | Messenger connected</p><p>Rolex 750 | Jimmy Choo 1050 | Jimichu A+ 1350<br>Delivery Dhaka 120, bahire 150, COD parcel check</p><h3>Test reply</h3><input id=q value="dam koto"><button onclick="fetch('/api/test?q='+encodeURIComponent(q.value)).then(r=>r.json()).then(j=>out.textContent=j.reply)">Reply dekho</button><div id=out></div><p>Customer Messenger e message dile agent nije reply dibe. Order nile ekhane janano hobe.</p>`));
 app.listen(process.env.PORT||3000, ()=>console.log('Qalbi Agent server chalu, port', process.env.PORT||3000));
