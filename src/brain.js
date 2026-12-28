@@ -41,7 +41,7 @@ function reply(text='',sender='test',account={}){
  if(/dam|price|koto|taka|discount|kom|offer|দাম|কত/.test(t))
   return `আমাদের কালেকশনগুলো:\n\n${c.products.map(x=>details(x,c)).join('\n\n')}\n\nকোনটা ভালো লাগলো বলুন, ছবি পাঠিয়ে দিচ্ছি। 😊`;
  if(/dress|collection|dekh|chobi|photo|pic|design|three|piece|ড্রেস|ছবি|দেখ/.test(t))
-  return `জি অবশ্যই স্যার/ম্যাম, এক এক করে দিচ্ছি:\n\n${c.products.map(x=>details(x,c)).join('\n\n')}\n\nকোনটা দেখবেন বলুন, ওইটার ছবি পাঠাচ্ছি।`;
+  return {text:`জি স্যার/ম্যাম, এই ড্রেসটা দেখুন:\n${details(c.products[0],c)}\nছবি পাঠিয়ে দিলাম। অন্য ডিজাইন দেখতে চাইলে বলুন। 😊`,image:c.products[0].image};
  if(/salam|assalamu|সালাম/.test(t))
   return `ওয়ালাইকুমুস সালাম স্যার/ম্যাম, কেমন আছেন? 😊\n${c.identity}. আপনাকে কীভাবে সাহায্য করতে পারি?`;
  if(/hi|hello|hlw|hey|vai|apu|ache|asen|হাই|হ্যালো/.test(t))
