@@ -1,15 +1,20 @@
 // Qalbi Thread Agent — human moto natural Bangla/Banglish, jekono message bujhbe
 const PRODUCTS=[
- {key:'rolex',name:'Rolex White Thread Crystal Georgette',main:1190,offer:750,save:440,colours:['Purple','Black','Green','Maroon','Nil','Lal','Misti Pink'],details:'Crystal georgette three-piece, white thread kaj. Halka, comfortable, party/regular duitai cholbe.',image:'https://qalbi-thread.onrender.com/img/rolex.jpg',match:/rolex|crystal|georgette|রোলেক্স/i},
- {key:'jimmy',name:'Jimmy Choo',main:1950,offer:1050,save:900,colours:[],details:'Premium three-piece, sundor finishing, orna shoho full set.',image:'https://qalbi-thread.onrender.com/img/jimmy.jpg',match:/jimmy|jimi choo|jimichoo|জিমি/i},
- {key:'jimichu',name:'Jimichu A+',main:2250,offer:1350,save:900,colours:[],details:'A+ quality, inner ase, boro orna. Premium look.',image:'https://qalbi-thread.onrender.com/img/jimichu.jpg',match:/jimichu|jimi chu|a\+/i},
+ {key:'rolex',name:'Rolex White Thread Crystal Georgette',main:1190,offer:750,save:440,colours:['Purple','Black','Green','Maroon','Nil','Lal','Misti Pink'],details:'ক্রিস্টাল জর্জেট থ্রি-পিস, সাদা সুতার সুন্দর কাজ। হালকা ও আরামদায়ক।',image:'https://qalbi-thread.onrender.com/img/rolex.jpg',match:/rolex|crystal|georgette|রোলেক্স/i},
+ {key:'jimmy',name:'Jimmy Choo',main:1950,offer:1050,save:900,colours:[],details:'প্রিমিয়াম থ্রি-পিস, সুন্দর ফিনিশিং, ওড়নাসহ ফুল সেট।',image:'https://qalbi-thread.onrender.com/img/jimmy.jpg',match:/jimmy|jimi choo|jimichoo|জিমি/i},
+ {key:'jimichu',name:'Jimichu A+',main:2250,offer:1350,save:900,colours:[],details:'এ+ কোয়ালিটি, ইনার আছে, বড় ওড়না। প্রিমিয়াম লুক।',image:'https://qalbi-thread.onrender.com/img/jimichu.jpg',match:/jimichu|jimi chu|a\+/i},
 ];
 const IDENTITY='আমি Qalbi Thread-এর customer support থেকে বলছি';
 const WA='01705472209',SITE='qalbithread.netlify.app';
 const sessions=new Map();
 function cfg(a={}){const r=a.rules||{};return{identity:r.identity||IDENTITY,wa:r.whatsapp||WA,site:r.website||SITE,products:r.products||PRODUCTS,dDhaka:r.deliveryDhaka??120,dOut:r.deliveryOutside??150}}
 function findP(t,ps){return ps.find(p=>p.match.test(t))}
-function details(p,c){return `${p.name}\n${p.details}\nDam matro ${p.offer} taka (main ${p.main}, Save ${p.save})${p.colours.length?`\nColour: ${p.colours.join(', ')}`:''}\nDelivery Dhaka ${c.dDhaka}, Dhaka bahire ${c.dOut} taka\nCOD — parcel check kore taka diben`}
+function details(p,c){return `${p.name}
+${p.details}
+দাম মাত্র ${p.offer} টাকা (মূল দাম ${p.main} টাকা, সাশ্রয় ${p.save} টাকা)${p.colours.length?`
+কালার: ${p.colours.join(', ')}`:''}
+ডেলিভারি ঢাকায় ${c.dDhaka} টাকা, ঢাকার বাইরে ${c.dOut} টাকা
+ক্যাশ অন ডেলিভারি — পার্সেল চেক করে টাকা দিবেন ✅`}
 function colourOf(t,p){const m={lal:'Lal',red:'Lal',kala:'Black',black:'Black',sobuj:'Green',green:'Green',nil:'Nil',blue:'Nil',pink:'Misti Pink',misti:'Misti Pink',beguni:'Purple',purple:'Purple',merun:'Maroon',maroon:'Maroon'};for(const k in m)if(t.includes(k))return m[k];return''}
 function reply(text='',sender='test',account={}){
  const c=cfg(account),t=String(text).toLowerCase().trim(),s=sessions.get(sender)||{step:null,order:{}};
@@ -29,19 +34,19 @@ function reply(text='',sender='test',account={}){
   const pr=p||c.products[0];s.order={product:pr.key,colour:colourOf(t,pr)};
   if(pr.colours.length&&!s.order.colour){s.step='colour';save();return{text:`Ji, ${pr.name} ta nite paren.\n${details(pr,c)}\nKon colour ta niben?`,image:pr.image}}
   s.step='qty';save();return{text:`Ji, ${details(pr,c)}\nKoyta niben?`,image:pr.image}}
- if(p) return{text:`Ji, ${details(p,c)}\nNite chaile bolun, order kore dicchi.`,image:p.image};
+ if(p) return{text:`জি স্যার/ম্যাম, ${details(p,c)}\nনিতে চাইলে বলুন, আমি অর্ডার করে দিচ্ছি। 😊`,image:p.image};
  if(/colour|color|rong|রং|কালার/.test(t)) return `Rolex er colour gula: Purple, Black, Green, Maroon, Nil, Lal, Misti Pink.\nJimmy Choo ar Jimichu A+ er colour dekhte chaile bolun, chobi pathiye dicchi.`;
  if(/delivery|charge|courier|patha|koydin|kobe|bkash|nagad|advance|payment|ডেলিভারি|চার্জ/.test(t))
   return `Delivery Dhaka te ${c.dDhaka} taka, Dhaka bahire ${c.dOut} taka.\nAdvance lagbe na, COD — parcel hate peye check kore taka diben.`;
  if(/dam|price|koto|taka|discount|kom|offer|দাম|কত/.test(t))
-  return `Amader collection gula:\n\n${c.products.map(x=>details(x,c)).join('\n\n')}\n\nKonta valo laglo bolun, chobi pathiye dicchi.`;
+  return `আমাদের কালেকশনগুলো:\n\n${c.products.map(x=>details(x,c)).join('\n\n')}\n\nকোনটা ভালো লাগলো বলুন, ছবি পাঠিয়ে দিচ্ছি। 😊`;
  if(/dress|collection|dekh|chobi|photo|pic|design|three|piece|ড্রেস|ছবি|দেখ/.test(t))
-  return `Ji obosshoi, ek ek kore dicchi:\n\n${c.products.map(x=>details(x,c)).join('\n\n')}\n\nKonta dekhben bolun, oitar chobi pathacchi.`;
+  return `জি অবশ্যই স্যার/ম্যাম, এক এক করে দিচ্ছি:\n\n${c.products.map(x=>details(x,c)).join('\n\n')}\n\nকোনটা দেখবেন বলুন, ওইটার ছবি পাঠাচ্ছি।`;
  if(/salam|assalamu|hi|hello|hey|vai|apu|ache|asen|সালাম|হাই/.test(t))
-  return `Wa Alaikumus Salam, ${c.identity}. Bolun, ki dekhben? Notun three-piece collection asche — Rolex 750, Jimmy Choo 1050, Jimichu A+ 1350 taka.`;
+  return `ওয়ালাইকুমুস সালাম স্যার/ম্যাম, কেমন আছেন? 😊\n${c.identity}. আপনাকে কীভাবে সাহায্য করতে পারি?`;
  if(/size|map|long|body|সাইজ/.test(t)) return `Size niye chinta korben na, free size e shobar hobe. Apnar height/weight bolle ami bujhiye boltesi konta valo hobe.`;
  if(/stock|ase|available|আছে/.test(t)) return `Ji, stock ase. Kon dress ta lagbe bolun, colour shoho details dicchi.`;
- return `Assalamu Alaikum, ${c.identity}. Ji bolun, ami shunchi. Dress niye ja jante chan bolun — dam, colour, chobi, delivery shob bole dicchi.`;
+ return `জি স্যার/ম্যাম, বলুন। আমি শুনছি, আপনাকে কীভাবে সাহায্য করতে পারি? 😊`;
 }
 function followUp(a={}){const c=cfg(a);return `Assalamu Alaikum, dress ta ki niben? Stock ase, COD parcel check kore taka. Nite chaile nam, thikana, mobile din.`}
 module.exports={reply,followUp,PRODUCTS,IDENTITY};
