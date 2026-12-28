@@ -26,7 +26,8 @@ async function answer(account, sender, text, send){
     const res = await submitOrder(r.order, acc);
     console.log('order', res.mode, res.payload.total, res.waNotifyLink);
   }
-  await send(account, sender, out); // fast instant reply
+  if (r.image) await meta.sendImage(account, sender, r.image);
+  await send(account, sender, out);
 }
 // Webhook verify (Messenger/Instagram/WhatsApp ek endpoint)
 app.get('/webhook',(req,res)=>{

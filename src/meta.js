@@ -28,4 +28,5 @@ async function learnFromPage(account, save){
   if (save) save(learned);
   return learned;
 }
-module.exports = { sendMessenger, sendInstagram, sendWhatsApp, learnFromPage };
+async function sendImage(account, recipientId, url){ if(!url) return; return post(`${GRAPH}/me/messages`, {recipient:{id:recipientId}, messaging_type:'RESPONSE', message:{attachment:{type:'image',payload:{url,is_reusable:true}}}}, account.pageAccessToken); }
+module.exports = { sendMessenger, sendInstagram, sendWhatsApp, learnFromPage, sendImage };
