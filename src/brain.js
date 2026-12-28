@@ -49,7 +49,7 @@ function reply(text='',sender='test',account={}){
  if(/size|map|long|body|সাইজ/.test(t)) return `Size niye chinta korben na, free size e shobar hobe. Apnar height/weight bolle ami bujhiye boltesi konta valo hobe.`;
  if(/stock|ase|available|আছে/.test(t)) return `Ji, stock ase. Kon dress ta lagbe bolun, colour shoho details dicchi.`;
  if(/khobor|obostha|kemon|কেমন|খবর|অবস্থা/.test(t)) return `আলহামদুলিল্লাহ ভালো আছি স্যার/ম্যাম 😊 আপনি কেমন আছেন? আজ কী দেখতে চান, বলুন।`;
- return `জি স্যার/ম্যাম, বলুন। আমি শুনছি, আপনাকে কীভাবে সাহায্য করতে পারি? 😊`;
+ return `জি স্যার/ম্যাম, ${c.identity}. আপনাকে কীভাবে সাহায্য করতে পারি, বলুন? 😊\nআপনি কি ড্রেসের কোয়ালিটি বা দাম নিয়ে ভাবছেন, নাকি অর্ডারটা কনফার্ম করবো?`;
 }
 function followUp(a={}){const c=cfg(a);return `Assalamu Alaikum, dress ta ki niben? Stock ase, COD parcel check kore taka. Nite chaile nam, thikana, mobile din.`}
 module.exports={reply,followUp,PRODUCTS,IDENTITY};
