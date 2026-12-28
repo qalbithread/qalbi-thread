@@ -1,8 +1,8 @@
 // Qalbi Thread Agent — human moto natural Bangla/Banglish, jekono message bujhbe
 const PRODUCTS=[
- {key:'rolex',name:'Rolex White Thread Crystal Georgette',main:1190,offer:750,save:440,colours:['Purple','Black','Green','Maroon','Nil','Lal','Misti Pink'],details:'Crystal georgette three-piece, white thread kaj. Halka, comfortable, party/regular duitai cholbe.',image:process.env.IMG_ROLEX||'',match:/rolex|crystal|georgette|রোলেক্স/i},
- {key:'jimmy',name:'Jimmy Choo',main:1950,offer:1050,save:900,colours:[],details:'Premium three-piece, sundor finishing, orna shoho full set.',image:process.env.IMG_JIMMY||'',match:/jimmy|jimi choo|jimichoo|জিমি/i},
- {key:'jimichu',name:'Jimichu A+',main:2250,offer:1350,save:900,colours:[],details:'A+ quality, inner ase, boro orna. Premium look.',image:process.env.IMG_JIMICHU||'',match:/jimichu|jimi chu|a\+/i},
+ {key:'rolex',name:'Rolex White Thread Crystal Georgette',main:1190,offer:750,save:440,colours:['Purple','Black','Green','Maroon','Nil','Lal','Misti Pink'],details:'Crystal georgette three-piece, white thread kaj. Halka, comfortable, party/regular duitai cholbe.',image:'https://qalbi-thread.onrender.com/img/rolex.jpg',match:/rolex|crystal|georgette|রোলেক্স/i},
+ {key:'jimmy',name:'Jimmy Choo',main:1950,offer:1050,save:900,colours:[],details:'Premium three-piece, sundor finishing, orna shoho full set.',image:'https://qalbi-thread.onrender.com/img/jimmy.jpg',match:/jimmy|jimi choo|jimichoo|জিমি/i},
+ {key:'jimichu',name:'Jimichu A+',main:2250,offer:1350,save:900,colours:[],details:'A+ quality, inner ase, boro orna. Premium look.',image:'https://qalbi-thread.onrender.com/img/jimichu.jpg',match:/jimichu|jimi chu|a\+/i},
 ];
 const IDENTITY='আমি Qalbi Thread-এর customer support থেকে বলছি';
 const WA='01705472209',SITE='qalbithread.netlify.app';
