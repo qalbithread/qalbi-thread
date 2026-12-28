@@ -23,7 +23,7 @@ async function answer(account, sender, text, send){
   const acc = { ...account, learned: learnedFor(account) }; // page theke shikha, account onujayi
   const r = reply(text, `${account.id||'acc'}:${sender}`, acc);
   let out = typeof r==='string'?r:r.text;
-  try{ const ai=await aiReply(text); if(ai){ out=ai.replace(/\[IMG:(rolex|jimmy|jimichu)\]/g,'').trim(); const m=ai.match(/\[IMG:(rolex|jimmy|jimichu)\]/); if(m) r.image=`https://qalbi-thread.onrender.com/img/${m[1]}.jpg`; } }catch(e){console.error('ai',e)}
+  try{ const ai=/dress|ড্রেস|rolex|jimmy|jimichu/i.test(text)?null:await aiReply(text); if(ai){ out=ai.replace(/\[IMG:(rolex|jimmy|jimichu)\]/g,'').trim(); const m=ai.match(/\[IMG:(rolex|jimmy|jimichu)\]/); if(m) r.image=`https://qalbi-thread.onrender.com/img/${m[1]}.jpg`; } }catch(e){console.error('ai',e)}
   if (r.order) { // order confirm -> website e POST, na parle orders.json + WhatsApp notify link log
     const res = await submitOrder(r.order, acc);
     console.log('order', res.mode, res.payload.total, res.waNotifyLink);
