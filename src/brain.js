@@ -42,8 +42,10 @@ function reply(text='',sender='test',account={}){
   return `আমাদের কালেকশনগুলো:\n\n${c.products.map(x=>details(x,c)).join('\n\n')}\n\nকোনটা ভালো লাগলো বলুন, ছবি পাঠিয়ে দিচ্ছি। 😊`;
  if(/dress|collection|dekh|chobi|photo|pic|design|three|piece|ড্রেস|ছবি|দেখ/.test(t))
   return `জি অবশ্যই স্যার/ম্যাম, এক এক করে দিচ্ছি:\n\n${c.products.map(x=>details(x,c)).join('\n\n')}\n\nকোনটা দেখবেন বলুন, ওইটার ছবি পাঠাচ্ছি।`;
- if(/salam|assalamu|hi|hello|hey|vai|apu|ache|asen|সালাম|হাই/.test(t))
+ if(/salam|assalamu|সালাম/.test(t))
   return `ওয়ালাইকুমুস সালাম স্যার/ম্যাম, কেমন আছেন? 😊\n${c.identity}. আপনাকে কীভাবে সাহায্য করতে পারি?`;
+ if(/hi|hello|hey|vai|apu|ache|asen|হাই|হ্যালো/.test(t))
+  return `আসসালামু আলাইকুম স্যার/ম্যাম, কেমন আছেন? 😊\n${c.identity}. আপনাকে কীভাবে সাহায্য করতে পারি?`;
  if(/size|map|long|body|সাইজ/.test(t)) return `Size niye chinta korben na, free size e shobar hobe. Apnar height/weight bolle ami bujhiye boltesi konta valo hobe.`;
  if(/stock|ase|available|আছে/.test(t)) return `Ji, stock ase. Kon dress ta lagbe bolun, colour shoho details dicchi.`;
  return `জি স্যার/ম্যাম, বলুন। আমি শুনছি, আপনাকে কীভাবে সাহায্য করতে পারি? 😊`;
