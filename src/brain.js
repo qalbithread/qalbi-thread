@@ -48,6 +48,7 @@ function reply(text='',sender='test',account={}){
   return `আসসালামু আলাইকুম স্যার/ম্যাম, কেমন আছেন? 😊\n${c.identity}. আপনাকে কীভাবে সাহায্য করতে পারি?`;
  if(/size|map|long|body|সাইজ/.test(t)) return `Size niye chinta korben na, free size e shobar hobe. Apnar height/weight bolle ami bujhiye boltesi konta valo hobe.`;
  if(/stock|ase|available|আছে/.test(t)) return `Ji, stock ase. Kon dress ta lagbe bolun, colour shoho details dicchi.`;
+ if(/biye|biyer|wedding|party|eid|occasion|বিয়ে|পার্টি|ঈদ/.test(t)) return{text:`জি স্যার/ম্যাম, বিয়ের জন্য Jimichu A+ টা সবচেয়ে ভালো হবে — প্রিমিয়াম লুক, ইনার আছে, বড় ওড়না।\n${details(c.products[2],c)}\nছবি পাঠিয়ে দিলাম। নিতে চাইলে বলুন, অর্ডার করে দিচ্ছি। 😊`,image:c.products[2].image};
  if(/khobor|obostha|kemon|কেমন|খবর|অবস্থা/.test(t)) return `আলহামদুলিল্লাহ ভালো আছি স্যার/ম্যাম 😊 আপনি কেমন আছেন? আজ কী দেখতে চান, বলুন।`;
  return `জি স্যার/ম্যাম, ${c.identity}. আপনাকে কীভাবে সাহায্য করতে পারি, বলুন? 😊\nআপনি কি ড্রেসের কোয়ালিটি বা দাম নিয়ে ভাবছেন, নাকি অর্ডারটা কনফার্ম করবো?`;
 }
